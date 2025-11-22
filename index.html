@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>گزارش مقایسه‌ای سه‌ماهه مرکز تماس زودکس - شهریور تا آبان ۱۴۰۴</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/vazirmatn@33.003.1/fonts/webfonts/Vazirmatn-font-face.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:#f7fbff;
+      --card:#ffffff;
+      --ink:#111827;
+      --muted:#6b7280;
+      --accent:#2563eb;
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      padding:24px;
+      font-family:"Vazirmatn",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:linear-gradient(135deg,#f3f4ff,#e0f2fe);
+      color:var(--ink);
+    }
+    .container{
+      max-width:1200px;
+      margin:0 auto;
+      background:var(--card);
+      border-radius:20px;
+      padding:24px 24px 32px;
+      box-shadow:0 18px 45px rgba(15,23,42,0.15);
+      border:1px solid rgba(148,163,184,0.4);
+    }
+    h1,h2,h3{margin:0;}
+    .header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:16px;
+      margin-bottom:24px;
+    }
+    .title-block h1{
+      font-size:24px;
+      margin-bottom:4px;
+    }
+    .title-block p{
+      margin:0;
+      font-size:13px;
+      color:var(--muted);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:12px;
+      margin-bottom:16px;
+    }
+    @media(max-width:960px){
+      .grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+      .header{flex-direction:column;}
+    }
+    @media(max-width:640px){
+      .grid{grid-template-columns:repeat(1,minmax(0,1fr));}
+      body{padding:12px;}
+      .container{padding:16px;}
+    }
+    .card{
+      background:radial-gradient(circle at top left,#f9fafb,#ffffff);
+      border-radius:16px;
+      padding:12px 14px;
+      border:1px solid rgba(209,213,219,0.8);
+      position:relative;
+      overflow:hidden;
+    }
+    .card-title{
+      font-size:13px;
+      color:var(--muted);
+      margin-bottom:4px;
+    }
+    .card-value{
+      font-size:18px;
+      font-weight:700;
+    }
+    .card-sub{
+      font-size:12px;
+      color:var(--muted);
+      margin-top:2px;
+    }
+    .section{
+      margin-top:18px;
+    }
+    .section h2{
+      font-size:18px;
+      margin-bottom:6px;
+    }
+    .section > p{
+      font-size:12px;
+      color:var(--muted);
+      margin:0 0 8px;
+    }
+    .split{
+      display:grid;
+      grid-template-columns:1.5fr 1.5fr;
+      gap:12px;
+      margin-top:8px;
+    }
+    @media(max-width:900px){
+      .split{grid-template-columns:1fr;}
+    }
+    .table-wrapper{
+      border-radius:14px;
+      border:1px solid rgba(209,213,219,0.9);
+      overflow:hidden;
+      background:#f9fafb;
+    }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:11px;
+    }
+    thead{background:#e5e7eb;}
+    th,td{
+      padding:6px 8px;
+      text-align:center;
+      border-bottom:1px solid #e5e7eb;
+      white-space:nowrap;
+    }
+    tbody tr:nth-child(even){background:#f9fafb;}
+    ul{margin:4px 0 0 0; padding-right:18px; font-size:12px; color:var(--muted);}
+    li{margin-bottom:4px;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title-block">
+        <h1>گزارش مقایسه‌ای سه‌ماهه مرکز تماس زودکس</h1>
+        <p>مقایسه عملکرد شهریور، مهر و آبان ۱۴۰۴ بر اساس تماس‌های ورودی و تیکت‌ها (آبان)</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>۱. تصویر کلی سه‌ماهه</h2>
+      <p>در این بخش، وضعیت سه ماه متوالی (شهریور، مهر، آبان) بر اساس شاخص‌های اصلی مرکز تماس مقایسه شده است.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="card-title">حجم تماس‌های ورودی</div>
+          <div class="card-value">آبان: 29,398</div>
+          <div class="card-sub">شهریور: 35,930 | مهر: تقریبی ~37,726 (حدود ۵٪ بیشتر از شهریور)</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Answer Rate سه‌ماهه</div>
+          <div class="card-value">آبان: 95.5٪</div>
+          <div class="card-sub">شهریور: 90.6٪ &nbsp;|&nbsp; مهر: ≈93.0٪</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Lost Rate (تماس‌های از دست‌رفته)</div>
+          <div class="card-value">آبان: 4.5٪</div>
+          <div class="card-sub">شهریور: 9.4٪ &nbsp;|&nbsp; مهر: ≈7.0٪</div>
+        </div>
+        <div class="card">
+          <div class="card-title">ASA (میانگین زمان انتظار تا پاسخ)</div>
+          <div class="card-value">آبان: 17.5s</div>
+          <div class="card-sub">شهریور: 27.4s &nbsp;|&nbsp; مهر: ≈20.0s</div>
+        </div>
+        <div class="card">
+          <div class="card-title">SLA پاسخ زیر ۲۰ ثانیه</div>
+          <div class="card-value">آبان: 81.9٪</div>
+          <div class="card-sub">شهریور: 68.8٪ &nbsp;|&nbsp; مهر: ≈77.0٪</div>
+        </div>
+        <div class="card">
+          <div class="card-title">AHT (میانگین زمان رسیدگی)</div>
+          <div class="card-value">آبان: 68.0s</div>
+          <div class="card-sub">شهریور: 67.5s &nbsp;|&nbsp; مهر: تقریبی در بازه ۶۰–۱۱۰s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>۲. نمودار مقایسه‌ای سه‌ماهه</h2>
+      <p>نمودار زیر روند تغییر Answer Rate، Lost Rate و SLA را در سه ماه متوالی نشان می‌دهد.</p>
+      <div class="card">
+        <canvas id="kpiChart" height="130"></canvas>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>۳. جدول مقایسه‌ای شاخص‌های اصلی</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ماه</th>
+              <th>حجم تماس</th>
+              <th>Answer Rate</th>
+              <th>Lost Rate</th>
+              <th>ASA (ثانیه)</th>
+              <th>SLA ≤20s</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>شهریور ۱۴۰۴</td>
+              <td>35,930</td>
+              <td>90.6٪</td>
+              <td>9.4٪</td>
+              <td>27.4</td>
+              <td>68.8٪</td>
+            </tr>
+            <tr>
+              <td>مهر ۱۴۰۴</td>
+              <td>~37,726</td>
+              <td>≈93.0٪</td>
+              <td>≈7.0٪</td>
+              <td>≈20.0</td>
+              <td>≈77.0٪</td>
+            </tr>
+            <tr>
+              <td>آبان ۱۴۰۴</td>
+              <td>29,398</td>
+              <td>95.5٪</td>
+              <td>4.5٪</td>
+              <td>17.5</td>
+              <td>81.9٪</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>۴. وضعیت تیکت‌ها (فقط آبان ۱۴۰۴)</h2>
+      <p>در شهریور و مهر گزارش تیکت‌ها در سطح تجمیعی ثبت نشده بود؛ در آبان برای اولین بار وضعیت تیکت‌ها به‌صورت کامل پایش شده است.</p>
+      <div class="split">
+        <div class="card">
+          <div class="card-title">خلاصه KPI تیکت‌ها در آبان</div>
+          <ul>
+            <li>کل تیکت‌ها: 9,082</li>
+            <li>داخل SLA: 7,736 (حدود 85.2٪)</li>
+            <li>خارج از SLA: 540 (حدود 5.9٪)</li>
+            <li>پاسخ‌داده‌شده زیر ۲ دقیقه: 4,172 (حدود 45.9٪)</li>
+            <li>تیکت‌های رفت و برگشت (Reopen): 500 (حدود 5.5٪)</li>
+            <li>تیکت‌های ثبت‌شده بعد از ۱۲ شب: 306 (حدود 3.4٪)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">نمودار وضعیت پاسخ‌گویی تیکت‌ها بر اساس زمان پاسخ</div>
+          <canvas id="ticketDonut" height="160"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>۵. جمع‌بندی مدیریتی سه‌ماهه</h2>
+      <div class="card">
+        <div class="card-sub" style="margin-top:4px; line-height:1.9;">
+          ● در سه ماه متوالی، Answer Rate مرکز تماس از حدود 90.6٪ در شهریور به حدود 95.5٪ در آبان رسیده و Lost Rate تقریباً نصف شده است (از حدود 9.4٪ به 4.5٪).<br/>
+          ● سرعت پاسخ‌گویی (ASA) از حدود 27.4 ثانیه در شهریور به تقریباً 17.5 ثانیه در آبان کاهش یافته و SLA پاسخ زیر ۲۰ ثانیه از حدود 68.8٪ به حدود 81.9٪ رسیده است؛ یعنی هم سرعت و هم کیفیت پاسخ‌گویی در مسیر بهبود پایدار قرار دارد.<br/>
+          ● مهر نقطه عطفی بوده که در آن با وجود رشد تماس‌ها، شاخص‌ها نسبت به شهریور بهبود پیدا کرده‌اند و آبان مرحله تثبیت و تکمیل این بهبود است.<br/>
+          ● در حوزه تیکت‌ها، آبان نشان می‌دهد که تقریباً نیمی از تیکت‌ها زیر ۲ دقیقه پاسخ گرفته‌اند و بیش از ۸۵٪ داخل SLA بوده‌اند؛ در مقابل، تیکت‌های خارج از SLA و موارد رفت و برگشت بهترین نقاط شروع برای پروژه‌های بهبود کیفیت (QA) هستند.<br/>
+           می‌شود در ادامه، تمرکز مدیریتی روی سه محور باشد: ۱) حفظ سطح فعلی Answer Rate و SLA به‌عنوان خط قرمز، ۲) کاهش بیشتر Lost در شیفت‌ها و روزهای پیک، ۳) طراحی و اجرای برنامه منظم QA برای تیکت‌ها و تماس‌ها (به‌خصوص موارد خارج SLA و Reopen).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // KPI comparison chart
+    const monthLabels = ["شهریور","مهر","آبان"];
+    const answerSeries = [90.6,93.0,95.5];
+    const lostSeries = [9.4,7.0,4.5];
+    const slaSeries = [68.8,77.0,81.9];
+
+    const kpiCtx = document.getElementById('kpiChart').getContext('2d');
+    new Chart(kpiCtx, {
+      type: 'line',
+      data: {
+        labels: monthLabels,
+        datasets: [
+          {
+            label: 'Answer Rate (%)',
+            data: answerSeries,
+            borderWidth: 2,
+            tension: 0.35,
+            pointRadius: 3
+          },
+          {
+            label: 'Lost Rate (%)',
+            data: lostSeries,
+            borderWidth: 2,
+            tension: 0.35,
+            pointRadius: 3
+          },
+          {
+            label: 'SLA ≤20s (%)',
+            data: slaSeries,
+            borderWidth: 2,
+            tension: 0.35,
+            pointRadius: 3,
+            borderDash: [4,4]
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        interaction: { mode: 'index', intersect: false },
+        scales: {
+          y: {
+            suggestedMin: 0,
+            suggestedMax: 100,
+            ticks: {
+              callback: (v)=> v + '%'
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            display: true,
+            labels: { usePointStyle: true, boxWidth: 10 }
+          }
+        }
+      }
+    });
+
+    // Ticket donut chart (Aban)
+    const ticketCtx = document.getElementById('ticketDonut').getContext('2d');
+    new Chart(ticketCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ["کمتر از ۲ دقیقه","۲ تا ۴ دقیقه","۴ تا ۶ دقیقه","۶ تا ۸ دقیقه","خارج از SLA"],
+        datasets: [{
+          data: [4172, 2194, 934, 436, 540],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'right',
+            labels: {
+              usePointStyle: true,
+              boxWidth: 10
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
